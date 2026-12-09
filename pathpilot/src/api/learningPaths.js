@@ -5,7 +5,7 @@ export async function listPaths() {
     .from("learning_paths")
     .select(
       `
-      id, title, description, created_at,
+      id, title, description, starred, created_at,
       milestones(id, title, status, due_date, created_at)
     `
     )
