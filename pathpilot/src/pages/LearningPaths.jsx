@@ -522,6 +522,10 @@ function filterLabel(filter) {
 }
 function getProgress(p) {
   if (typeof p.progress === "number") return clamp(p.progress, 0, 100);
+  if (Array.isArray(p.milestones) && p.milestones.length > 0) {
+    const done = p.milestones.filter((m) => m.status === "done").length;
+    return clamp(Math.round((done / p.milestones.length) * 100), 0, 100);
+  }
   if (p.stats?.total > 0 && typeof p.stats?.completed === "number") {
     return clamp(Math.round((p.stats.completed / p.stats.total) * 100), 0, 100);
   }
